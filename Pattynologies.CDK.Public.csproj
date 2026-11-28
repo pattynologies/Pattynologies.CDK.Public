@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Pattynologies.CDK.Public</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Amazon.CDK.Lib" Version="2.261.0" />
+    <PackageReference Include="Constructs" Version="10.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pattynologies.CDK.Constructs/Pattynologies.CDK.Constructs.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="examples/**" />
+    <None Remove="examples/**" />
+    <Content Remove="examples/**" />
+    <EmbeddedResource Remove="examples/**" />
+    <Compile Remove="Pattynologies.CDK.Public.Tests/**" />
+    <None Remove="Pattynologies.CDK.Public.Tests/**" />
+    <Content Remove="Pattynologies.CDK.Public.Tests/**" />
+    <EmbeddedResource Remove="Pattynologies.CDK.Public.Tests/**" />
+  </ItemGroup>
+</Project>

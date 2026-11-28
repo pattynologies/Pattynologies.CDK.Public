@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Pattynologies.CDK.Public.csproj" />
+  <Project Path="Pattynologies.CDK.Public.Tests/Pattynologies.CDK.Public.Tests.csproj" />
+  <Project Path="examples/Pattynologies.CDK.Public.Examples.csproj" />
+</Solution>
