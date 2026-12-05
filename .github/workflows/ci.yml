@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: Pattynologies.CDK.Public
+
+      - name: Checkout Constructs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: pattynologies/Pattynologies.CDK.Constructs
+          ref: main
+          token: ${{ secrets.CDK_GITLINK_TOKEN }}
+          path: Pattynologies.CDK.Constructs
+          persist-credentials: false
+
+      - name: Copy placeholder deployment constants
+        run: |
+          shopt -s nullglob
+          for example in */Constants.Deployment.cs.example; do
+            cp "$example" "${example%.example}"
+          done
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test Pattynologies.CDK.Public/Pattynologies.CDK.Public.slnx --verbosity minimal
+
+      - name: Build
+        run: dotnet build Pattynologies.CDK.Public/Pattynologies.CDK.Public.slnx --verbosity minimal --no-restore
+
+      - name: Format
+        run: dotnet format Pattynologies.CDK.Public/Pattynologies.CDK.Public.slnx --verify-no-changes
