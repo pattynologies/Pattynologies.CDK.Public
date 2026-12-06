@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Mainline start
+        continue-on-error: true
         uses: pattynologies/scripts/.github/actions/mainline@c0d3a5c2a449dd8781301ef5b1f1df0b5ac913ff
         with:
           token: ${{ secrets.MAINLINE_INGEST_TOKEN }}
@@ -57,6 +58,7 @@ jobs:
         run: dotnet format Pattynologies.CDK.Public/Pattynologies.CDK.Public.slnx --verify-no-changes
       - name: Mainline format
         if: always()
+        continue-on-error: true
         uses: pattynologies/scripts/.github/actions/mainline@c0d3a5c2a449dd8781301ef5b1f1df0b5ac913ff
         with:
           token: ${{ secrets.MAINLINE_INGEST_TOKEN }}
@@ -65,6 +67,7 @@ jobs:
           outcome: ${{ steps.format.outcome }}
       - name: Mainline format
         if: always()
+        continue-on-error: true
         uses: pattynologies/scripts/.github/actions/mainline@c0d3a5c2a449dd8781301ef5b1f1df0b5ac913ff
         with:
           token: ${{ secrets.MAINLINE_INGEST_TOKEN }}
@@ -77,6 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Mainline finish
+        continue-on-error: true
         uses: pattynologies/scripts/.github/actions/mainline@c0d3a5c2a449dd8781301ef5b1f1df0b5ac913ff
         with:
           token: ${{ secrets.MAINLINE_INGEST_TOKEN }}
