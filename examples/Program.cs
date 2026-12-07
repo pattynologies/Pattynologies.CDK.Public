@@ -59,6 +59,15 @@ sealed class Program
         app.Synth();
     }
 
+    /// <summary>
+    /// Locates the placeholder Lambda deployment package required to create the
+    /// Lambda resource during infrastructure provisioning.
+    /// The actual application code is deployed separately in a subsequent step.
+    /// </summary>
+    /// <returns>The absolute path to the placeholder ZIP deployment package.</returns>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown when the placeholder deployment package cannot be found.
+    /// </exception>
     private static string FindPlaceholderZip()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
