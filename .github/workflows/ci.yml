@@ -50,6 +50,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Test
+        id: test
         run: dotnet test Pattynologies.CDK.Public/Pattynologies.CDK.Public.slnx --collect:"XPlat Code Coverage" --results-directory TestResults --verbosity minimal
 
       - name: Build
@@ -82,7 +83,7 @@ jobs:
           outcome: ${{ steps.format.outcome }}
 
       - id: coverage
-        if: always()
+        if: steps.test.outcome == 'success' || steps.test.outcome == 'failure'
         uses: $/.github/actions/coverage-percent
         with:
           report: TestResults
